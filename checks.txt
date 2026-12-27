@@ -1,0 +1,30 @@
+Entropy lower bounds: 1920 tests, minimum slack -5.55e-16 bits
+Binary slopes: 1000 tests, maximum finite-difference error 1.15e-07
+Binary entropy bound: 688128 tests, minimum slack -8.88e-16 bits
+Three-dimensional orthogonal equality: 24576 tests
+Four-dimensional equality: 705600 tests, 51168 equalities
+Larger orthogonal equality checks: 36 tests
+Absolute residuals
+unitarity                     45 tests  max 1.11e-15
+Cayley conjugation           270 tests  max 8.91e-16
+first row                     45 tests  max 2.45e-16
+replica moment                33 tests  max 2.22e-16
+square-root channel          320 tests  max 4.44e-16
+intertwining                  24 tests  max 5.55e-17
+duplicated spectrum           24 tests  max 1.94e-16
+pullback trace                24 tests  max 2.22e-16
+pullback positivity           24 tests  max 1.25e-16
+reverse output                24 tests  max 5.55e-17
+pair projection                3 tests  max 0
+pair trace                     3 tests  max 0
+two-use attainment           108 tests  max 1.78e-15
+endpoint classes               6 tests  max 4.44e-16
+unrestricted attainment       18 tests  max 8.88e-16
+CAR entropy                    1 tests  max 0
+ordinary tensor entropy        1 tests  max 0
+stabilizer trace               1 tests  max 0
+stabilizer purity              1 tests  max 0
+zero covariance               28 tests  max 0
+syndrome spectrum             24 tests  max 1.67e-16
+syndrome entropy              24 tests  max 8.73e-15
+All checks passed.

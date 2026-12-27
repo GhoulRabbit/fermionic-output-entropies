@@ -1,0 +1,800 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\numberwithin{equation}{section}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\one}{\mathbf{1}}
+\hypersetup{pdftitle={Minimum output Rényi entropies of fermionic product channels},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Minimum output Rényi entropies\\ of fermionic product channels\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+We determine the regularized minimum output Rényi entropy of
+every fermionic product channel at all integer orders at least
+two and at infinity for arbitrary inputs, and at order one
+for stabilizer inputs. In each case the formula is the same
+with or without the physical parity constraint. For physical
+inputs, two uses under the canonical anticommutation relations
+attain the limiting entropy per use. They strictly improve on
+one precisely when some Majorana attenuation has odd multiplicity.
+We characterize equality at the lower bound. At integer orders
+we express each output moment as an expectation of a product
+of rotations. At order one we prove an entropy inequality for
+the sum of two independent binary vectors after an invertible
+linear transformation of one of them.
+
+\section{The entropy per use}
+
+Consider a single fermionic mode with two Majorana operators.
+If the channel preserves the first Majorana and removes the
+second, the output on every physical input is maximally mixed.
+With two uses the two preserved Majoranas can be paired to
+carry one pure mode. Salek, Negari, Smith, Eisert and Leung
+\cite[Theorem~IV.2 and Remark~IV.4]{Salek} proved that the
+minimum output entropy for $l$ uses of this channel is
+$\lceil l/2\rceil$ bits at every positive Rényi order.
+We determine when this two-use improvement occurs for an
+arbitrary list of attenuations at each integer order $k\ge2$
+and at order infinity. At order one we prove the same criterion
+for physical stabilizer inputs in Section~\ref{stabilizers},
+including stabilizers with no two-point correlations.
+
+On $m$ modes let $c_1,\ldots,c_{2m}$ be self-adjoint operators
+on a space of dimension $2^m$ satisfying
+$c_i c_j+c_j c_i=2\delta_{ij}I$. For a subset $S$ let $c_S$
+be their product in increasing order, with $c_\varnothing=I$.
+Let $P=i^m c_1\cdots c_{2m}$. An input is physical if its
+density matrix commutes with $P$, equivalently if all odd
+monomials have zero expectation. Given $0\le b_i\le1$, the
+fermionic product channel of Bravyi \cite{Bravyi} acts by
+\[
+     \Phi_b(c_S)=\left(\prod_{i\in S} b_i\right)c_S.
+\]
+Indeed one can flip the sign of $c_i$ alone by unitary
+conjugation by $P c_i$. Independently doing this with
+probability $(1-b_i)/2$ implements $\Phi_b$.
+There is also an even unitary implementation. For each
+$i$ take a separate vacuum mode and one of its Majorana
+generators $e_i$. Conjugation by the commuting rotations
+$\exp(\theta_i c_i e_i/2)$, with $\cos\theta_i=b_i$, sends
+$c_i$ to $b_i c_i+\sin\theta_i\,e_i$ in the Heisenberg picture.
+In an increasing monomial each nonempty environment term
+contains a single Majorana from each participating vacuum
+mode, so its environment expectation vanishes. This gives
+the channel on all monomials.
+
+We compose uses by taking the combined list of generators to
+satisfy the canonical anticommutation relations (CAR). This
+extends the convention in \cite[Section~IV.A, (IV.6)--(IV.9)]{Salek}. Thus $l$ uses
+have attenuation list $b^{[l]}$, the concatenation of $l$
+copies of $b$. The input may be entangled across all uses.
+
+For the example in \cite[Section~IV.A, p.~13]{Salek},
+represent two modes by
+$X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y$ in terms of
+the Pauli matrices. The physical state
+$(I+i c_1 c_3)/4=(I+Y\otimes X)/4$ is preserved for
+$b^{[2]}=(1,0,1,0)$. The ordinary tensor square of the one-qubit
+channel, which dephases each qubit in its $X$ basis, sends the
+same density matrix to $I/4$. The composition rule therefore
+matters even for a parity-preserving input.
+
+We use logarithms to base two and set
+\[
+ S_k(\rho)=\frac{\log\Tr \rho^k}{1-k},\qquad
+ B_k(b)=\frac12\sum_{i=1}^{2m}h_k(b_i^2),
+\]
+where
+\[
+ h_k(x)=\frac{1}{1-k}\log\left[
+      \left(\frac{1+x}{2}\right)^k+
+      \left(\frac{1-x}{2}\right)^k\right].
+\]
+At order one use the continuous extensions, the von Neumann
+entropy $S_1(\rho)=-\Tr(\rho\log\rho)$ and the binary entropy
+$h_1(x)$. At infinity use $S_\infty(\rho)=-\log\|\rho\|_{\op}$ and
+$h_\infty(x)=-\log((1+x)/2)$.
+Denote the minimum output entropy over physical inputs by
+$E_k(b)$.
+
+\begin{theorem}\label{main}
+For $k=2,3,\ldots,\infty$ and all $b$ we have
+\[
+      B_k(b)\le E_k(b)\le B_k(b)+\tfrac12 .
+\]
+For every even $l$, $E_k(b^{[l]})=lB_k(b)$.
+For every such $k$, equality $E_k(b)=B_k(b)$
+holds if and only if each distinct attenuation has even
+multiplicity. In particular
+\[
+ E_k(b^{[2]})<2 E_k(b)
+ \quad\Longleftrightarrow\quad
+ \text{some attenuation has odd multiplicity}.
+\]
+The inputs attaining the lower bound factor across the
+distinct attenuations. They are pure Gaussian within each
+class in $(0,1)$, pure physical on the ideal class, and
+arbitrary physical on the class with zero attenuation.
+Conversely all such products attain the bound when every
+multiplicity is even.
+\end{theorem}
+
+Factorization means that the expectation of an ordered product
+of words, one from each class, is the product of their individual
+expectations. A pure physical Gaussian state here means a simultaneous
+eigenstate of $i c'_{2j-1}c'_{2j}$, $1\le j\le m$, in some
+real orthonormal change of generators $c'$. The covariance
+matrix has entries $\Tr(\rho i c_i c_j)$ off the diagonal
+and zero diagonal. The minimum exists by compactness. Thus
+the strict inequality at two uses holds even for a channel with
+all $b_i$ distinct and arbitrarily close to one another.
+
+Bravyi's spectral majorization theorem
+\cite[Proposition~1, (37)--(39)]{Bravyi} determines the minimum
+at all Rényi orders among Gaussian inputs. For even Gaussian
+inputs the construction pairs adjacent attenuations in decreasing
+order. For general physical states the covariance matrix need
+not determine the output. We bound its moments directly,
+including the contributions of all higher correlations.
+In Section~\ref{allinputs} we also obtain the regularized
+value without a parity constraint. The single-use von Neumann
+entropy conjecture of Bravyi \cite[(34) and Section~V]{Bravyi}
+remains open. The rotation argument uses an integer number of
+copies in an essential way. Our result at order one instead
+uses the binary structure of Majorana stabilizers.
+
+\section{A rotation formula for output moments}\label{rotsec}
+
+Fix an integer $k\ge2$. On $k$ ordinary tensor copies of the
+input space define
+\[
+ d_{a i}=P^{\otimes(a-1)}\otimes c_i\otimes I^{\otimes(k-a)},
+ \qquad 1\le a\le k,\quad 1\le i\le 2m .
+\]
+The $d_{ai}$ are anticommuting Majorana generators. For fixed
+$i$ use increasing order in the product $d_{J i}=\prod_{a\in J}d_{a i}$.
+Introduce
+\[
+ L_i(b)=\sum_{\substack{J\subseteq\{1,\ldots,k\}\\|J|\ {\rm even}}}
+               (-1)^{|J|/2} b^{|J|} d_{J i},\qquad
+ R_k(b)=\left(\frac{(1+b^2)^k+(1-b^2)^k}{2}\right)^{1/2}.
+\]
+For two copies, $L_i(b)=I-b^2d_{1i}d_{2i}$ is proportional
+to a rotation. At four copies all six quadratic terms occur,
+together with a quartic term of coefficient $b^4$. The
+coefficient of this quartic term makes the same description
+possible in higher dimension.
+
+\begin{lemma}\label{rotation}
+For every physical density matrix $\rho$,
+\begin{equation}\label{moment}
+ \Tr\Phi_b(\rho)^k=
+     2^{-m(k-1)}
+       \Tr\left(\rho^{\otimes k}\prod_{i=1}^{2m} L_i(b_i)\right).
+\end{equation}
+Each $U_i(b)=L_i(b)/R_k(b)$ is unitary. Its action on the
+generators of column $i$ is
+\begin{equation}\label{cayley}
+ U_i(b)^* d_{a i} U_i(b)=\sum_r T(b)_{ar}d_{r i},\qquad
+ T(b)=(I-b^2 J)(I+b^2 J)^{-1},
+\end{equation}
+where $J_{ar}=1$ for $a<r$, $J_{ar}=-1$ for $a>r$, and
+$J_{aa}=0$. It fixes all other columns.
+\end{lemma}
+
+\begin{proof}
+The monomials $c_S$ are an orthogonal basis for the normalized
+trace inner product. Indeed each nonidentity monomial is
+traceless by conjugation with an individual sign flip. Expand
+$\rho=2^{-m}\sum_S\Tr(\rho c_S^*)c_S$ in the left side of
+\eqref{moment}. Only even sets $S_a$ occur. In a nonzero
+trace $\Tr(c_{S_1}\cdots c_{S_k})$ each index $i$ must occur
+an even number of times. Write $J_i=\{a:i\in S_a\}$.
+Moving equal indices together, while preserving their relative
+order, gives the sign of the trace divided by $2^m$.
+
+On the right, expanding the product gives lists of even sets
+$J_i$. Terms with an odd row $S_a$ vanish by the parity
+condition on $\rho$, even in the presence of factors of $P$.
+For even rows the parity factors cancel after collecting each
+row in increasing column order. The reordering sign is exactly
+the sign of the trace on the left: the inversions are pairs
+with opposite row and column orders. Finally
+\[
+   \prod_i(-1)^{|J_i|/2}=\prod_a(-1)^{|S_a|/2},
+         \qquad c_{S_a}^*=(-1)^{|S_a|/2}c_{S_a}.
+\]
+This proves \eqref{moment}.
+
+For unitarity, identify the exterior monomials of
+$\mathbb R^k$ with the corresponding Clifford monomials in
+column $i$. This linear identification respects orthogonal
+changes of basis, since a wedge of orthogonal vectors is their
+Clifford product. The exterior polynomial corresponding to
+$L_i(b)$ is
+\[
+             \exp_{\wedge}\left(-b^2\sum_{a<r}e_a\wedge e_r\right).
+\]
+Indeed the coefficient of an even list of length $2q$ is
+$(-b^2)^q$ times the Pfaffian of the corresponding principal
+submatrix of $J$. That Pfaffian is one by expansion along
+the first row and the alternating sum of $2q-1$ signs.
+Reduce $J$ by an orthogonal transformation to two-dimensional
+skew blocks of parameters $\gamma_j$ and a possible zero.
+In the resulting Clifford generators $f_a$ we obtain a product
+of commuting factors
+\[
+               I-b^2\gamma_j f_{2j-1} f_{2j}.
+\]
+Each factor is proportional to a unitary, and conjugation by
+its normalization gives the two-dimensional Cayley transform
+in \eqref{cayley}, by direct multiplication. The square of the
+overall proportionality constant is the sum of squares of the
+monomial coefficients, equal to
+$\sum_{q}\binom k{2q}b^{4q}=R_k(b)^2$. This proves both claims.
+\end{proof}
+
+Taking the absolute value of \eqref{moment} gives
+\begin{equation}\label{sharp}
+ \Tr\Phi_b(\rho)^k\le
+  \prod_{i=1}^{2m}\left[
+       \left(\frac{1+b_i^2}{2}\right)^k+
+       \left(\frac{1-b_i^2}{2}\right)^k\right]^{1/2}.
+\end{equation}
+This proves the lower entropy bound in Theorem~\ref{main}.
+
+For an upper bound, order $b_1\ge\cdots\ge b_{2m}$ and
+use a simultaneous eigenstate of $i c_{2j-1}c_{2j}$, as in
+\cite[Section~IV.A, (31)--(33)]{Bravyi}.
+Its output is a product of commuting two-point densities and
+has entropy $\sum_j h_k(b_{2j-1}b_{2j})$. This equals $B_k(b)$
+when the list is paired. In general its excess over $B_k(b)$
+is at most
+\[
+          \tfrac12\sum_j\big(h_k(b_{2j}^2)-h_k(b_{2j-1}^2)\big)
+                    \le \tfrac12
+\]
+by monotonicity and $0\le h_k\le1$. For even $l$ the list
+$b^{[l]}$ is paired. All these bounds pass to order infinity
+by applying the fixed-state inequalities and taking the limit.
+
+\section{Equality and multiplicities}\label{eqsection}
+
+A rigid feature of the rotations in Lemma~\ref{rotation} is
+that the first row detects both the attenuation and whether it
+is an endpoint. With $u=(1-b^2)/(1+b^2)$ the first row $r(b)$
+of $T(b)$ has entries
+\begin{equation}\label{row}
+ r_1=\frac{u+u^{k-1}}{1+u^k},\qquad
+ r_a=-\frac{(1-u^2)u^{a-2}}{1+u^k}\quad (2\le a\le k).
+\end{equation}
+Here $u^0=1$. Indeed the row equation
+$r(I+b^2J)=e_1^\top(I-b^2J)$ gives, by consecutive
+differences, $r_{a+1}=u r_a-\one_{\{a=1\}}$, and the first
+component determines $r_1$. The rows $r(b)$ are unit vectors,
+distinct for distinct $b$ since $r_1$ is strictly increasing
+in $u$ on $[0,1]$. Indeed its derivative has numerator
+$1-u^{2k-2}+(k-1)u^{k-2}(1-u^2)$ over $(1+u^k)^2$.
+In the interior the first two entries are
+nonzero. At $b=0$ and $1$ the rows are $e_1^\top$ and
+$-e_2^\top$, respectively.
+
+\begin{proposition}\label{factor}
+Suppose equality holds in \eqref{sharp} for a physical state
+$\rho$. Its correlations factor across the different values
+of $b_i$. Within each class with $0<b_i<1$, all even
+correlations are the Pfaffians of the two-point correlations.
+\end{proposition}
+
+\begin{proof}
+Put $V=\prod_i U_i(b_i)$. Equality means
+$\Tr(\rho^{\otimes k} V)=1$. Since $V$ is unitary it fixes
+the support of $\rho^{\otimes k}$ pointwise. In particular
+conjugation by $V$ preserves expectations. For distinct
+$i_1,\ldots,i_d$ of even length let
+$m_I=\Tr(\rho c_{i_1}\cdots c_{i_d})$. Apply this invariance
+to the corresponding word in the first row. The result is
+\begin{equation}\label{rec}
+ m_I=\sum_{a_1,\ldots,a_d=1}^k
+       \prod_{j=1}^d r_{a_j}(b_{i_j})
+       \ \Tr(\rho^{\otimes k}d_{a_1 i_1}\cdots d_{a_d i_d}).
+\end{equation}
+If any row occurs an odd number of times, the trace vanishes.
+Otherwise it factors into row moments, with the sign of
+grouping the rows, because their lengths are even.
+At $d=2$ we thus get
+$m_I=\langle r(b_{i_1}),r(b_{i_2})\rangle m_I$.
+Distinct attenuations have zero two-point correlation.
+
+Define comparison moments as follows. Retain the original
+moments within each endpoint class. In every interior class
+use the Pfaffians of the two-point moments with the original
+order of indices. Multiply across classes with the sign of
+grouping indices, setting the value to zero when any class
+has odd size. These moments satisfy \eqref{rec}. Indeed,
+at either endpoint all its indices go to the same row by
+\eqref{row}, with sign one for an even list. For an interior
+class expand its Pfaffian as a sum over pairings. In the row
+expansion each pair must go to a common row, and summing over
+that row gives $\sum_a r_a(b)^2=1$. Rows can be chosen
+independently for different pairs. The signs agree: moving
+the paired indices together after grouping rows is the same
+permutation up to rearrangement of even lists. An odd
+class vanishes in the row expansion as well.
+
+We prove equality with the comparison moments by induction
+on the even length. Suppose $d\ge4$ and subtract the two
+versions of \eqref{rec}. Every assignment to more than one
+row cancels by the induction hypothesis. The difference
+$\delta_I$ therefore satisfies
+\[
+         \delta_I=\delta_I\sum_{a=1}^k
+                                \prod_{j=1}^d r_a(b_{i_j}).
+\]
+If one attenuation is interior, the absolute value of the
+sum is strictly less than one. Use the maximum entry in
+absolute value for that row vector, Cauchy--Schwarz for
+two other row vectors and the bound one for all remaining
+entries. If both endpoints occur and there is no interior
+index, the sum vanishes. With a single endpoint class the
+comparison agrees by definition. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+In each interior class of size $d_\beta$ and attenuation $\beta$,
+put the real skew covariance matrix in two-dimensional
+normal form by an orthogonal change of generators within
+the class. Write its block parameters as $\nu_j$, with
+$|\nu_j|\le1$ because $i c_p c_q$ is a self-adjoint
+involution. Proposition~\ref{factor} implies that this part
+of the output, written relative to normalized trace,
+contributes commuting factors
+\[
+              I+\beta^2\nu_j\, i c'_{2j-1}c'_{2j}.
+\]
+Any unpaired generator in the class is absent from the
+expansion. The generators with attenuation zero also disappear.
+
+Write $d_1$ for the number of ideal generators with $b_i=1$.
+The ideal factor is positive with normalized trace one. Indeed
+it is the average of $2^m\rho$ under all sign flips outside
+the ideal class. It acts on at most $\lfloor d_1/2\rfloor$
+qubits up to multiplicity, since it is an even operator.
+For clarity, the even algebra of $2r+1$ generators is generated
+by $i c_1c_j$ for $2\le j\le 2r+1$. These are $2r$
+anticommuting generators of a full matrix algebra on $r$ qubits.
+For $2r$ generators one can simply use the full algebra.
+The ideal algebra just described commutes with all the
+interior pair involutions. The trace factors on their products
+because every nonempty monomial is traceless. This verifies
+the spectral product rule also for an odd number of ideal
+generators.
+
+Consequently the output entropy is at least
+\[
+ m-\lfloor d_1/2\rfloor-
+    \sum_{0<\beta<1}\lfloor d_\beta/2\rfloor+
+    \sum_{0<\beta<1}\sum_{j=1}^{\lfloor d_\beta/2\rfloor}
+                             h_k(\beta^2\nu_j),
+\]
+where the sums use the distinct interior values. Subtract
+$B_k(b)$ and use $h_k(\beta^2\nu_j)\ge h_k(\beta^2)$. The excess is at least
+\[
+  \frac{\one_{\{d_1\ {\rm odd}\}}}{2}
+      +\frac12\sum_{\substack{0<\beta<1\\d_\beta\ {\rm odd}}}
+                                       (1-h_k(\beta^2)).
+\]
+At equality $d_1$ and all interior multiplicities are even,
+so the zero multiplicity is even as well. Moreover
+$|\nu_j|=1$ in every interior block by strict monotonicity
+on $[0,1]$. Thus on each interior class the input has a
+definite eigenvalue for every pair involution. Their joint
+eigenspaces are one dimensional within the class. The ideal
+factor must have entropy zero, and hence is a pure physical
+state. Proposition~\ref{factor} gives the full factorization,
+and the zero factor can be arbitrary. The converse follows
+from the paired construction.
+
+Finally, order infinity has exactly the same optimal inputs
+as order two with the attenuations replaced by their square
+roots. Indeed, put $\Psi=\Phi_{\sqrt b}$, using componentwise
+square roots. This channel is self-adjoint in the trace inner
+product and $\Phi_b=\Psi^2$. An eigenstate of largest
+eigenvalue of a physical output can be chosen to have definite
+parity. Thus
+\[
+ \max_\rho\|\Phi_b(\rho)\|_{\op}
+      =\max_{\rho,\tau}\Tr(\Psi(\rho)\Psi(\tau))
+      =\max_\rho\Tr\Psi(\rho)^2,
+\]
+with physical states throughout. Cauchy--Schwarz proves the
+last equality, and it also shows that a maximizing first
+argument for the middle expression must maximize the right
+side. Conversely such an input works with $\tau=\rho$.
+As $B_\infty(b)=B_2(\sqrt b)$, this proves all assertions
+at infinity.
+\end{proof}
+
+\section{Inputs without a parity constraint}\label{allinputs}
+
+Bravyi's optimization allows all density matrices on the
+$2^m$-dimensional space. Write $\widetilde E_k(b)$ for this
+minimum. The single-use values can change: for one mode with
+attenuations $(b_1,b_2)=(1,0)$ any eigenstate of $c_1$ stays
+pure, whereas a physical input gives a maximally mixed output.
+
+\begin{corollary}
+For $k=2,3,\ldots,\infty$,
+\[
+ B_k(b)-\tfrac12\le \widetilde E_k(b)\le E_k(b),\qquad
+ \lim_{l\to\infty}\frac{\widetilde E_k(b^{[l]})}{l}
+       =\lim_{l\to\infty}\frac{E_k(b^{[l]})}{l}= B_k(b).
+\]
+Equality at the first lower bound holds exactly when the
+multiplicities of both endpoint values are odd and all
+interior multiplicities are even.
+\end{corollary}
+
+\begin{proof}
+Use Bravyi's embedding
+\cite[Sections~III.C--D, (19)--(20), Lemma~2 and (23)--(24)]{Bravyi}
+with one sign convention changed. Introduce $2m+2$ Majorana
+operators $f_0,\ldots,f_{2m+1}$
+with attenuation list $b'=(1,b,0)$. The map
+$c_i\mapsto i f_0 f_i$ extends to a unital embedding
+$\pi$ of the old matrix algebra into the even algebra.
+It doubles the multiplicity of every eigenvalue. On a
+monomial the factor $f_0$ survives just when its length is
+odd, and this extra generator is ideal. Thus
+$\Phi_{b'}\pi=\pi\Phi_b$. For every input $\rho$ the state
+$\pi(\rho)/2$ is physical and its output entropy exceeds
+$S_k(\Phi_b(\rho))$ by exactly one bit.
+Conversely an arbitrary physical input on the enlarged space
+can be averaged with its conjugate under the sign flip of
+$f_{2m+1}$ without changing the output. After averaging, only
+even words in $f_0,\ldots,f_{2m}$ remain. They span precisely
+the embedded algebra. Thus the averaged state is $\pi(\rho)/2$
+for an original density matrix $\rho$. This proves the exact
+identity
+\[
+        \widetilde E_k(b)=E_k(b')-1.
+\]
+The spectral correspondence holds in particular at order one.
+For the orders in the corollary, apply Theorem~\ref{main} with
+$B_k(b')=B_k(b)+1/2$. The equality criterion follows by
+counting the endpoint multiplicities in $b'$, and the two
+limits follow from the constant errors for every repeated list.
+\end{proof}
+
+For physical inputs the limiting rate is the infimum of the
+finite-block rates. For unrestricted inputs even the list
+$b=(1,0)$ has one-use minimum zero and limiting rate one half.
+The following criterion gives the full distinction.
+
+\begin{proposition}\label{infprop}
+For $k=2,3,\ldots,\infty$, the infimum of
+$\widetilde E_k(b^{[l]})/l$ over positive integers $l$ equals
+$B_k(b)$ exactly when all attenuations are endpoints and each
+has even multiplicity.
+\end{proposition}
+
+\begin{proof}
+If the list contains an interior value, order the list for two
+uses as $(a_1,a_1,\ldots,a_M,a_M)$ with $M=2m$ and
+$a_1\ge\cdots\ge a_M$. Choose a joint eigenstate of $c_1$ and
+$i c_{2j}c_{2j+1}$ for $1\le j<M$, as in \cite[(36)]{Bravyi}.
+These $M$ commuting involutions have independent signs since
+each nonempty subproduct is traceless. The output entropy is
+\[
+ h_k(a_1)+\sum_{j=2}^M h_k(a_{j-1}a_j)
+        <\sum_{j=1}^M h_k(a_j^2)=2B_k(b).
+\]
+Each term is bounded by the corresponding term on the right,
+with strict inequality at the first interior value.
+
+For a list of endpoints with $D$ ideal generators on $n$ modes
+the physical minimum is $n-\lfloor D/2\rfloor$. Indeed the
+ideal algebra bound in Section~\ref{eqsection} holds for every input here,
+and pairing ideal generators attains it. The embedding gives
+the unrestricted value $n-\lceil D/2\rceil$. Put $n=lm$ and
+$D=l d_1$ to obtain the criterion.
+\end{proof}
+
+\section{Von Neumann entropy for stabilizer inputs}\label{stabilizers}
+
+A different argument works at order one when the input is a
+stabilizer state. The binary errors of the channel then label
+orthogonal outputs through a linear map. Two complementary
+sets of columns of this map give independent sources of noise.
+The issue is to keep track of unequal attenuations in these
+two sets.
+
+A pure stabilizer state is a joint eigenstate of $m$ commuting
+Hermitian Majorana monomials, including phases, whose support
+vectors are linearly independent over $\mathbb F_2$. Their joint
+eigenspaces are one-dimensional by the trace of the joint
+projections. Such a state is physical precisely when the monomials
+have even degree. For even monomials this is the one-dimensional
+case of a Majorana fermion code \cite[Section~4]{BLT}. We take
+convex hulls of the pure states in each of the two classes,
+physical and unrestricted. Write $E_1^{\rm st}$ and
+$\widetilde E_1^{\rm st}$ for the respective minima.
+
+\begin{theorem}\label{sttheorem}
+For every attenuation list $b$,
+\begin{align*}
+ B_1(b)&\le E_1^{\rm st}(b)\le B_1(b)+\tfrac12,\\
+ B_1(b)-\tfrac12&\le\widetilde E_1^{\rm st}(b)\le E_1^{\rm st}(b).
+\end{align*}
+The first lower bound is attained precisely when all
+multiplicities are even. The second is attained precisely
+when both endpoint multiplicities are odd and all interior
+multiplicities are even. Both limiting rates are $B_1(b)$.
+In the physical class every even blocklength attains this
+rate, and two uses strictly improve on one per use exactly
+when some multiplicity is odd. The criterion of
+Proposition~\ref{infprop} also holds for the unrestricted
+stabilizer minimum at order one.
+
+For a pure physical stabilizer attaining the lower bound,
+the classes factor as in Theorem~\ref{main}. In each interior
+class the state pairs the given generators. Each endpoint
+class can carry any pure physical stabilizer. All such products
+attain the bound. A physical mixture attains it exactly when
+all its positive-weight terms attain it and have the same output.
+\end{theorem}
+
+This class includes non-Gaussian states. On four modes take
+the supports of the four monomials to be the rows of
+$[I_4\ \ A]$, where $A$ has zero diagonal and ones elsewhere.
+Over $\mathbb F_2$, $AA^\top=I_4$. All nonzero row combinations
+have weight four or eight. The joint eigenstates thus have
+zero covariance, which excludes pure Gaussian states.
+
+\subsection{An entropy bound for two binary sources}
+
+Write $h=h_1$ on $[0,1]$ and let $h^{-1}$ take its values in
+$[0,1]$. A bit of bias $a$ has probabilities $(1+a)/2$ and
+$(1-a)/2$. Let $H$ denote Shannon entropy in bits.
+
+\begin{lemma}\label{binarylemma}
+Let $X$ and $X'$ be independent binary vectors of length $m$
+whose coordinates are independent and have respective biases
+$a_i$ and $a'_i$ in $[0,1]$. For any invertible binary matrix
+$A$,
+\begin{equation}\label{binarymain}
+ H(X+AX')\ \ge\
+        \tfrac12\sum_{i=1}^m\big(h(a_i^2)+h((a'_i)^2)\big).
+\end{equation}
+Sort the biases of each vector in decreasing order, permuting
+the corresponding rows and columns of $A$. Equality holds
+precisely when the lists agree and
+\[
+   A=\begin{pmatrix}
+       A_1 & 0 & 0\\
+       *   & P & 0\\
+       *   & * & A_0
+     \end{pmatrix}.
+\]
+Here the three groups have bias one, interior biases and bias
+zero, respectively. Either endpoint block $A_1,A_0$ can be
+any invertible matrix of the indicated size, $P$ is a
+permutation matrix preserving each bias, and the starred
+blocks are arbitrary. Empty groups are allowed. If
+$AA^\top=I_m$, all starred blocks vanish.
+\end{lemma}
+
+\begin{proof}
+We give the scalar details because the two convexity assertions
+used below have opposite signs. The function
+\[
+       F_a(u)=h(a h^{-1}(u))
+\]
+is convex by the binary entropy lemma of Wyner and Ziv
+\cite{WZ}. Indeed, writing $u=h(t)$ for $0<t<1$, we have
+\[
+  F_a'(u)=a\,\frac{\operatorname{arctanh}(at)}
+                     {\operatorname{arctanh}(t)}.
+\]
+For $0<a<1$ the ratio inside this formula is strictly decreasing
+in $t$. The ratio of the derivatives of its numerator and
+denominator is $a(1-t^2)/(1-a^2t^2)$, strictly decreasing,
+and the original ratio is a weighted average over $[0,t]$ with
+weight $(1-s^2)^{-1}$ at $s$. Thus $F_a$ is strictly convex
+for interior $a$. At the endpoints $F_0=1$ and $F_1(u)=u$.
+
+Now put
+\[
+  g(u)=h\big(h^{-1}(u)^2\big),\qquad
+  \alpha(t)=t\,\frac{\operatorname{arctanh}(t^2)}
+                        {\operatorname{arctanh}(t)}.
+\]
+The derivative ratio for the two inverse hyperbolic tangents
+is $2t/(1+t^2)$, strictly increasing. The same averaging
+argument shows that $\alpha$ increases strictly from zero
+to one, with the endpoint values defined by limits. As
+$g'(h(t))=2\alpha(t)$ and $h$ decreases, $g$ is strictly
+concave. Also $F_a'(h(a))=\alpha(a)$, including one-sided
+derivatives at the endpoints.
+
+Permute rows and columns of $A$ along with $X$ and $X'$ to
+sort both lists in decreasing order. Let $Z=AX'$ and set
+$u_i=H(Z_i\mid Z_1,\ldots,Z_{i-1})$. Conditional on a prefix
+of $Z$, the entropy of $X_i+Z_i$ is $F_{a_i}$ of the conditional
+entropy of the bit $Z_i$ at that prefix. Indeed the two
+biases multiply, and changing the sign of a bias preserves
+entropy. The chain rule, conditioning on both input prefixes
+and Jensen's inequality give
+\begin{align}
+ H(X+Z)&\ge \sum_i H(X_i+Z_i\mid X_{<i},Z_{<i})\notag\\
+       &\ge \sum_i F_{a_i}(u_i)
+        \ \ge\ \sum_i\left[g(h(a_i))+
+                \alpha(a_i)(u_i-h(a_i))\right].\label{binarytangent}
+\end{align}
+The last inequality uses the tangent at $h(a_i)$.
+
+For each $r$ the first $r$ rows of $A$ have rank $r$.
+Choose $r$ independent columns in these rows and condition
+on all the other coordinates of $X'$. The first $r$ bits of
+$Z$ now determine the chosen bits bijectively. Consequently
+\[
+     \sum_{i=1}^r u_i=H(Z_1,\ldots,Z_r)
+                         \ge \sum_{i=1}^r h(a'_i),
+\]
+since the right side sums the $r$ smallest entropies.
+There is equality at $r=m$. The weights $\alpha(a_i)$ are
+nonincreasing, so summation by parts gives
+$\sum_i\alpha(a_i)u_i\ge\sum_i\alpha(a_i)h(a'_i)$.
+Finally strict concavity of $g$ gives
+\[
+   g(h(a_i))+\alpha(a_i)\big(h(a'_i)-h(a_i)\big)
+                  \ge \tfrac12\big(g(h(a_i))+g(h(a'_i))\big),
+\]
+with equality only if $a_i=a'_i$. This proves \eqref{binarymain}.
+
+At equality the prefix bound must be sharp wherever
+$a_r>a_{r+1}$. Any nonzero column beyond $r$ in the first $r$
+rows could be extended to a column basis there, giving a
+strictly larger sum of entropies. Thus $A$ is block lower
+triangular by bias. In particular every diagonal block is
+invertible.
+
+Take any row of an interior block of bias $a$ and order it
+first in that block. The preceding coordinates of $Z$ determine
+the higher-bias coordinates of $X'$ by invertibility of the
+preceding diagonal blocks. If the row has weight $w$ within
+its diagonal block, it follows that $u_i=h(a^w)$. Strict
+convexity in \eqref{binarytangent} forces $u_i=h(a)$, hence
+$w=1$. Since the row was arbitrary, each interior diagonal
+block is a permutation matrix.
+
+Write $Y=X+Z$. Suppose the chosen row also uses some
+higher interior bias. Conditional on $Y_{<i}$, all assignments
+of the higher interior bits of $X'$ still have positive
+probability. Indeed each assignment is compatible with a
+choice of the corresponding bits of $X$, which have full
+support, and the bias-one bits are deterministic. Thus the
+extra parity in this row has bias of absolute value less than
+one. The new pair of bits of bias $a$ is independent of this
+parity and of the prefix. It follows that
+$H(Y_i\mid Y_{<i})>h(a^2)$, whereas
+$H(Y_i\mid X_{<i},Z_{<i})=h(a^2)$. This contradicts equality
+in the first line of \eqref{binarytangent}.
+
+Conversely the stated form pairs independent interior bits
+of equal bias. The first group of outputs is deterministic,
+and the last group is masked by independent uniform bits
+of $X$. This proves sufficiency. When $AA^\top=I_m$, the
+inverse is both block lower triangular and the transpose of
+$A$, giving the last assertion.
+\end{proof}
+
+\subsection{From stabilizers to binary sources}
+
+\begin{proof}[Proof of Theorem~\ref{sttheorem}]
+For a pure physical stabilizer write $L$ for the matrix of
+its $m$ support vectors as rows. Two even monomials commute
+exactly when their supports have even intersection. Hence
+$LL^\top=0$ over $\mathbb F_2$. Select $m$ independent columns,
+move them first and change the row basis to obtain
+\[
+             L=[I_m\ \ A],\qquad AA^\top=I_m .
+\]
+Changing the row basis amounts to multiplying commuting
+stabilizers and relabeling their eigenvalues.
+
+Each independent sign flip of $c_i$ changes precisely the
+eigenvalue signs indexed by the ones of column $i$. With the
+initial signs as reference, the output is therefore diagonal
+in the joint eigenbasis with probabilities given by the law
+of $X+AX'$. Here $X$ and $X'$ are the two halves of the
+independent flip indicators. Their biases are the corresponding
+attenuations. Lemma~\ref{binarylemma} gives the physical lower
+bound. Equality requires even multiplicities and separates
+the generators into classes. The rows in each interior block
+then stabilize disjoint pairs, and each endpoint block gives
+a full set of commuting even monomials on that class.
+Factoring the joint eigenprojection proves the stated product
+description. Conversely all these products attain the bound.
+For mixtures the assertions follow by strict concavity of
+von Neumann entropy, applied to the output states.
+
+The sorted pairing used in Section~\ref{rotsec} is a physical stabilizer.
+The same monotonicity estimate gives the half-bit upper bound
+at order one. The physical blocklength conclusions follow as
+in Theorem~\ref{main}.
+
+For an unrestricted pure stabilizer the embedding of
+Section~\ref{allinputs} sends its $m$ generators to independent
+commuting even monomials on $m+1$ modes. The enlarged parity
+operator is independent of them because it contains the last
+generator $f_{2m+1}$. Resolving that parity shows that
+$\pi(\rho)/2$ is the equal mixture of two pure physical
+stabilizers. The physical lower bound for $(1,b,0)$ therefore
+gives the unrestricted lower bound and its necessary
+multiplicity condition. When both endpoints have odd
+multiplicity and all interior multiplicities are even, reserve
+one ideal generator and one erased generator. Take a joint
+eigenstate of the reserved ideal generator and the pair
+involutions for equal attenuations among the remaining
+$2m-2$ generators. This gives $B_1(b)-1/2$. Finally the
+constant errors in the two bounds vanish after division by
+the blocklength in the limit.
+For the comparison with the infimum, the proof of
+Proposition~\ref{infprop} uses a stabilizer for the strict
+inequality when there is an interior value. Its endpoint
+formulas hold at order one too, since the ideal algebra
+bound holds for von Neumann entropy and the eigenstates
+in that construction are stabilizers.
+\end{proof}
+
+\section*{Acknowledgment}
+I emphasized the full form of Yang's pairing conjecture as an
+example of the problems I wanted to pursue and encouraged the
+transfer of methods between problems. Here a cyclic Clifford
+expansion from work on pairing led to a question about output
+moments. Astra, an AI assistant from OpenAI, identified this
+application, developed the proofs, checked the arguments in
+separate passes and prepared the manuscript.
+
+\Needspace{16\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{Bravyi} S. Bravyi,
+\emph{Classical capacity of fermionic product channels},
+\href{https://arxiv.org/abs/quant-ph/0507282}{arXiv:quant-ph/0507282}
+(2005).
+\bibitem{BLT} S. Bravyi, B. Leemhuis and B. M. Terhal,
+\emph{Majorana fermion codes},
+\href{https://doi.org/10.1088/1367-2630/12/8/083039}
+{New J. Phys. \textbf{12} (2010), 083039}.
+\bibitem{Salek} F. Salek, A.-R. Negari, G. Smith, J. Eisert
+and D. Leung,
+\emph{Nonadditivity in fermionic quantum Shannon theory},
+\href{https://arxiv.org/abs/2610.06758}{arXiv:2610.06758}
+(2026).
+\bibitem{WZ} A. Wyner and J. Ziv,
+\emph{A theorem on the entropy of certain binary sequences and
+applications---I},
+\href{https://doi.org/10.1109/TIT.1973.1055107}
+{IEEE Trans. Inform. Theory \textbf{19} (1973), 769--772}.
+\end{thebibliography}
+\end{document}
